@@ -8,25 +8,33 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 <style>
   :root{
-    --bg-deep:#12161d;
-    --bg-panel:#1a2029;
-    --bg-panel-2:#212836;
-    --line:#2c3442;
-    --text-main:#f2ede4;
-    --text-sub:#9aa3b2;
-    --text-faint:#5c6577;
-    --accent-1:#fbeedc;
-    --accent-2:#f0c36b;
-    --accent-3:#e08a3c;
-    --accent-4:#c1502e;
-    --accent-5:#7a2618;
-    --ok-green:#4a7c59;
+    /* 의성 파스텔: 황금 → 붉은 */
+    --bg-deep:#FBF6EC;      /* 따뜻한 아이보리 배경 */
+    --bg-panel:#FFFDF8;     /* 사이드바 */
+    --bg-panel-2:#FCF2E2;   /* 카드·칩 (파스텔 크림골드) */
+    --line:#ECDCC4;         /* 모래빛 보더 */
+    --text-main:#3E2E27;    /* 에스프레소 */
+    --text-sub:#8A6F62;     /* 뮤트 브라운 */
+    --text-faint:#B39C8D;   /* 라이트 토프 */
+    --gold:#C9992F;         /* 강조용 진한 골드(가독성) */
+    /* 5등급 램프 (파스텔 골드→레드) */
+    --accent-1:#FBE4C6;
+    --accent-2:#F4CC7D;
+    --accent-3:#EDA76E;
+    --accent-4:#E28170;
+    --accent-5:#C95D5C;
+    --brand:#C24A3F;        /* 의성 브랜드 레드 */
+    --ok-green:#6B9A6E;
+    --shadow:0 6px 20px rgba(180,120,70,0.10);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
   body{
     font-family:'Pretendard', -apple-system, sans-serif;
-    background:var(--bg-deep);
+    background:
+      radial-gradient(1200px 600px at 78% -10%, #FDEBD2 0%, transparent 55%),
+      radial-gradient(900px 500px at 105% 100%, #FBE0DC 0%, transparent 50%),
+      var(--bg-deep);
     color:var(--text-main);
     overflow:hidden;
   }
@@ -45,8 +53,8 @@
     align-items:center;
     justify-content:space-between;
     padding:0 28px;
-    background:linear-gradient(90deg, #1a2029 0%, #241a15 100%);
-    border-bottom:1px solid var(--line);
+    background:linear-gradient(100deg, #C24A3F 0%, #D9713E 48%, #E8A24C 100%);
+    border-bottom:1px solid #E8C79B;
     position:relative;
     overflow:hidden;
   }
@@ -55,22 +63,23 @@
     position:absolute;
     inset:0;
     background:
-      repeating-linear-gradient(115deg, transparent 0 38px, rgba(224,138,60,0.05) 38px 39px);
+      repeating-linear-gradient(115deg, transparent 0 40px, rgba(255,255,255,0.06) 40px 41px);
     pointer-events:none;
   }
   .title-block{display:flex; align-items:baseline; gap:14px; z-index:1;}
   .title-block h1{
-    font-size:19px; font-weight:800; letter-spacing:-0.01em;
+    font-size:19px; font-weight:800; letter-spacing:-0.01em; color:#FFF8EE;
   }
   .title-block .eyebrow{
-    font-size:11px; font-weight:600; color:var(--accent-3);
+    font-size:11px; font-weight:700; color:#FFE7C4;
     letter-spacing:0.12em; text-transform:uppercase;
   }
-  .title-block .subtitle{font-size:12.5px; color:var(--text-sub); font-weight:500;}
+  .title-block .subtitle{font-size:12.5px; color:#FCEBD7; font-weight:500;}
   .deadline-tag{
     z-index:1;
-    font-size:11px; color:var(--text-faint); font-weight:500;
-    border:1px solid var(--line); border-radius:20px; padding:6px 14px;
+    font-size:11px; color:#FFF3E1; font-weight:600;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.35); border-radius:20px; padding:6px 14px;
   }
 
   /* ---------- sidebar ---------- */
@@ -80,25 +89,29 @@
     border-right:1px solid var(--line);
     overflow-y:auto;
     padding:20px 18px 28px;
+    box-shadow:var(--shadow);
   }
   .tabs{
     display:grid; grid-template-columns:repeat(4,1fr);
     gap:6px; margin-bottom:22px;
   }
   .tab{
-    padding:10px 4px; text-align:center; border-radius:8px;
+    padding:11px 4px; text-align:center; border-radius:10px;
     font-size:12.5px; font-weight:700; cursor:pointer;
-    background:var(--bg-panel-2); color:var(--text-faint);
+    background:#FFFFFF; color:var(--text-sub);
     border:1px solid var(--line);
-    transition:all .15s;
+    transition:all .18s ease;
   }
+  .tab:hover{ border-color:#E7B98A; color:var(--brand); transform:translateY(-1px); }
   .tab.active{
-    background:var(--accent-4); color:#fff; border-color:var(--accent-4);
+    background:linear-gradient(135deg, #C94A3E 0%, #E0864A 100%);
+    color:#fff; border-color:transparent;
+    box-shadow:0 4px 12px rgba(201,74,62,0.28);
   }
   .tab.disabled{ cursor:not-allowed; opacity:.55; }
   .tab .dot{
     display:inline-block; width:6px; height:6px; border-radius:50%;
-    background:var(--text-faint); margin-right:5px; vertical-align:middle;
+    background:var(--accent-3); margin-right:5px; vertical-align:middle;
   }
   .tab.active .dot{background:#fff;}
 
@@ -118,18 +131,22 @@
   }
   .indicator-list{list-style:none; font-size:12.5px; color:var(--text-sub); line-height:1.9;}
   .indicator-list li{display:flex; justify-content:space-between; gap:8px;}
-  .indicator-list .w{color:var(--accent-2); font-weight:700; font-variant-numeric:tabular-nums;}
+  .indicator-list .w{color:var(--gold); font-weight:800; font-variant-numeric:tabular-nums;}
 
-  .legend-scale{display:flex; height:14px; border-radius:4px; overflow:hidden; margin-bottom:8px;}
-  .legend-scale div{flex:1;}
+  .legend-scale{display:flex; gap:4px; height:26px; margin-bottom:8px;}
+  .legend-scale div{
+    flex:1; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800; color:#5a3120; border:1px solid rgba(0,0,0,0.06);
+  }
   .legend-labels{display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-faint);}
 
   #detail-card{
-    background:var(--bg-panel-2); border:1px solid var(--line); border-radius:10px;
-    padding:16px; margin-top:4px;
+    background:linear-gradient(160deg, #FFFDF8 0%, #FCF1E0 100%);
+    border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-top:4px; box-shadow:var(--shadow);
   }
   #detail-card .empty{font-size:12.5px; color:var(--text-faint); line-height:1.6;}
-  #detail-card h3{font-size:16px; font-weight:800; margin-bottom:2px;}
+  #detail-card h3{font-size:17px; font-weight:800; margin-bottom:2px; color:var(--text-main);}
   #detail-card .grade-pill{
     display:inline-block; font-size:11px; font-weight:800; padding:3px 10px;
     border-radius:20px; margin:6px 0 12px; color:#fff;
@@ -141,28 +158,37 @@
   #detail-card .row:first-of-type{border-top:none;}
   #detail-card .row .val{font-weight:700; color:var(--text-main); font-variant-numeric:tabular-nums;}
   #detail-card .row .lbl{color:var(--text-sub);}
-  #detail-card .score-big{font-size:26px; font-weight:800; color:var(--accent-3); font-variant-numeric:tabular-nums;}
+  #detail-card .score-big{font-size:28px; font-weight:800; color:var(--brand); font-variant-numeric:tabular-nums;}
 
   .source-note{font-size:10.5px; color:var(--text-faint); line-height:1.7; margin-top:6px;}
 
   /* ---------- map ---------- */
-  #map{grid-area:map; background:#0e1116;}
-  .leaflet-container{background:#0e1116;}
+  #map{grid-area:map; background:#EFE7D8;}
+  .leaflet-container{background:#EFE7D8;}
   .emd-tooltip{
-    background:var(--bg-panel-2)!important; color:var(--text-main)!important;
-    border:1px solid var(--line)!important; border-radius:6px!important;
-    font-family:'Pretendard',sans-serif!important; font-size:12px!important;
-    padding:4px 9px!important; box-shadow:none!important;
+    background:rgba(255,253,248,0.96)!important; color:var(--text-main)!important;
+    border:1px solid var(--line)!important; border-radius:8px!important;
+    font-family:'Pretendard',sans-serif!important; font-size:12px!important; font-weight:600!important;
+    padding:5px 10px!important; box-shadow:0 3px 10px rgba(150,90,50,.18)!important;
   }
+  /* 상시 등급 라벨 */
+  .grade-label{
+    background:transparent!important; border:none!important; box-shadow:none!important;
+    color:#4a2418!important; font-weight:800!important; font-size:13px!important;
+    text-shadow:0 1px 2px rgba(255,255,255,.85), 0 0 3px rgba(255,255,255,.7)!important;
+    font-family:'Pretendard',sans-serif!important; padding:0!important;
+  }
+  .grade-label::before{display:none!important;}
   .emd-tooltip::before{display:none!important;}
 
   .leaflet-control-layers, .leaflet-control-attribution{
-    background:var(--bg-panel-2)!important; color:var(--text-sub)!important;
+    background:rgba(255,253,248,0.95)!important; color:var(--text-sub)!important;
     border:1px solid var(--line)!important; font-family:'Pretendard',sans-serif!important;
+    border-radius:8px!important;
   }
-  .leaflet-control-attribution a{color:var(--accent-2)!important;}
-  .leaflet-control-layers-toggle{filter:invert(1) hue-rotate(180deg);}
-  .leaflet-bar a{background:var(--bg-panel-2)!important; color:var(--text-main)!important; border-color:var(--line)!important;}
+  .leaflet-control-attribution a{color:var(--gold)!important;}
+
+  .leaflet-bar a{background:rgba(255,253,248,0.96)!important; color:var(--text-main)!important; border-color:var(--line)!important;}
 
   /* 폴리곤 클릭 시 브라우저가 그리는 기본 포커스 사각형 제거 */
   .leaflet-interactive{ outline:none!important; }
@@ -171,20 +197,46 @@
   .score-toggle{display:flex; align-items:center; gap:6px; margin:2px 0 4px; padding-bottom:14px; border-bottom:1px solid var(--line);}
   .score-toggle .st-label{font-size:11px; font-weight:700; color:var(--text-sub); margin-right:2px;}
   .st-btn{flex:1; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
-    background:var(--bg-panel-2); color:var(--text-faint); border:1px solid var(--line);
-    border-radius:7px; padding:6px 4px;}
-  .st-btn.active{background:var(--accent-3); color:#fff; border-color:var(--accent-3);}
+    background:#FFFFFF; color:var(--text-sub); border:1px solid var(--line);
+    border-radius:8px; padding:7px 4px; transition:all .15s;}
+  .st-btn:not(.active):hover{border-color:#E7B98A; color:var(--brand);}
+  .st-btn.active{background:linear-gradient(135deg,#E0864A,#EDA76E); color:#fff; border-color:transparent; box-shadow:0 3px 9px rgba(224,134,74,.28);}
   .st-btn:disabled{opacity:.4; cursor:not-allowed;}
   .axis-note{font-size:11.5px; color:var(--text-faint); line-height:1.6; margin-top:9px;}
   .row .sub{color:var(--text-faint); font-size:11px;}
   #info-body{font-size:12.5px; color:var(--text-sub); line-height:1.7;}
   #info-body .kv{display:flex; justify-content:space-between; padding:4px 0; border-top:1px solid var(--line);}
   #info-body .kv:first-child{border-top:none;}
-  #info-body .kv b{color:var(--accent-2); font-variant-numeric:tabular-nums;}
+  #info-body .kv b{color:var(--gold); font-variant-numeric:tabular-nums;}
   #info-body .hint{font-size:11.5px; color:var(--text-faint); line-height:1.6; margin-top:8px;}
   .gi-legend{display:flex; flex-direction:column; gap:5px; font-size:11.5px; margin-top:6px;}
   .gi-legend .gi-row{display:flex; align-items:center; gap:8px; color:var(--text-sub);}
   .gi-legend .sw{width:16px; height:12px; border-radius:3px; flex:none;}
+
+  @media (max-width: 860px){
+    .app{
+      grid-template-columns: 1fr;
+      grid-template-rows: 64px auto 1fr;
+      grid-template-areas:
+        "header"
+        "sidebar"
+        "map";
+      height:auto; min-height:100vh;
+    }
+    aside{
+      grid-area:sidebar; border-right:none; border-bottom:1px solid var(--line);
+      max-height:none; padding:16px 14px 20px;
+    }
+    #map{ grid-area:map; min-height:60vh; }
+    header{ padding:0 16px; }
+    .title-block{ gap:8px; flex-wrap:wrap; }
+    .tabs{ grid-template-columns:repeat(5,1fr); }
+  }
+  @media (max-width: 520px){
+    .tabs{ grid-template-columns:repeat(3,1fr); gap:6px; }
+    .st-btn{ font-size:11px; }
+    #map{ min-height:52vh; }
+  }
 </style>
 </head>
 <body>
@@ -311,7 +363,7 @@ const UISEONG_DATA = {
   "hazard_z": -0.508,
   "hazard_zgrade": 2,
   "exposure_z": -0.408,
-  "exposure_zgrade": 3,
+  "exposure_zgrade": 2,
   "vulnerability_z": 0.179,
   "vulnerability_zgrade": 3,
   "total_z": -0.272,
@@ -346,7 +398,7 @@ const UISEONG_DATA = {
   "vulnerability_z": 0.012,
   "vulnerability_zgrade": 3,
   "total_z": -0.424,
-  "total_zgrade": 3,
+  "total_zgrade": 2,
   "gi_z": -1.428,
   "gi_class": "ns"
  },
@@ -437,7 +489,7 @@ const UISEONG_DATA = {
   "exposure_z": -0.552,
   "exposure_zgrade": 2,
   "vulnerability_z": -0.412,
-  "vulnerability_zgrade": 3,
+  "vulnerability_zgrade": 2,
   "total_z": -0.515,
   "total_zgrade": 2,
   "gi_z": -1.105,
@@ -468,7 +520,7 @@ const UISEONG_DATA = {
   "exposure_z": -0.391,
   "exposure_zgrade": 3,
   "vulnerability_z": -0.454,
-  "vulnerability_zgrade": 3,
+  "vulnerability_zgrade": 2,
   "total_z": -0.346,
   "total_zgrade": 3,
   "gi_z": -0.877,
@@ -528,7 +580,7 @@ const UISEONG_DATA = {
   "hazard_z": -0.689,
   "hazard_zgrade": 2,
   "exposure_z": 0.447,
-  "exposure_zgrade": 3,
+  "exposure_zgrade": 4,
   "vulnerability_z": 0.003,
   "vulnerability_zgrade": 3,
   "total_z": -0.141,
@@ -621,7 +673,7 @@ const UISEONG_DATA = {
   "hazard_z": 0.508,
   "hazard_zgrade": 4,
   "exposure_z": -0.448,
-  "exposure_zgrade": 3,
+  "exposure_zgrade": 2,
   "vulnerability_z": 0.895,
   "vulnerability_zgrade": 4,
   "total_z": 0.337,
@@ -650,7 +702,7 @@ const UISEONG_DATA = {
   "total_score": 3.79,
   "total_grade": 4,
   "hazard_z": 1.325,
-  "hazard_zgrade": 4,
+  "hazard_zgrade": 5,
   "exposure_z": 0.105,
   "exposure_zgrade": 3,
   "vulnerability_z": -0.563,
@@ -687,7 +739,7 @@ const UISEONG_DATA = {
   "vulnerability_z": -0.599,
   "vulnerability_zgrade": 2,
   "total_z": 0.404,
-  "total_zgrade": 3,
+  "total_zgrade": 4,
   "gi_z": 1.753,
   "gi_class": "hot90"
  },
@@ -747,7 +799,7 @@ const UISEONG_DATA = {
   "exposure_z": -0.869,
   "exposure_zgrade": 2,
   "vulnerability_z": 0.489,
-  "vulnerability_zgrade": 3,
+  "vulnerability_zgrade": 4,
   "total_z": -0.099,
   "total_zgrade": 3,
   "gi_z": -0.934,
@@ -805,11 +857,11 @@ const UISEONG_DATA = {
   "total_score": 2.05,
   "total_grade": 2,
   "hazard_z": -1.269,
-  "hazard_zgrade": 2,
+  "hazard_zgrade": 1,
   "exposure_z": -0.868,
   "exposure_zgrade": 2,
   "vulnerability_z": 0.43,
-  "vulnerability_zgrade": 3,
+  "vulnerability_zgrade": 4,
   "total_z": -0.639,
   "total_zgrade": 2,
   "gi_z": 0.893,
@@ -817,15 +869,14 @@ const UISEONG_DATA = {
  }
 };
 
-const META = {"moran_I": 0.2026, "moran_EI": -0.0588, "n": 18, "weights": {"hazard": 0.4, "exposure": 0.3, "vulnerability": 0.3}, "haz_weights": "폭염0.38/열대야0.36/상승률0.26"};
+const META = {"moran_I": 0.2026, "moran_EI": -0.0588, "n": 18, "weights": {"hazard": 0.4, "exposure": 0.3, "vulnerability": 0.3}, "haz_weights": "폭염0.38/열대야0.36/상승률0.26", "z_thresholds": [-1.0, -0.4, 0.4, 1.0]};
 
-// ====== 색상 ======
-const COLORS = ['#fbeedc','#f0c36b','#e08a3c','#c1502e','#7a2618'];
+const COLORS = ['#FBE4C6','#F4CC7D','#EDA76E','#E28170','#C95D5C'];
 function gradeColor(g){ return COLORS[Math.max(1,Math.min(5,g))-1]; }
 // 핫스팟 발산형 색상 (cold=파랑 / hot=빨강 / ns=회색)
 const GI_COLORS = {
-  hot95:'#b2182b', hot90:'#ef8a62', ns:'#5c6577',
-  cold90:'#67a9cf', cold95:'#2166ac'
+  hot95:'#C95D5C', hot90:'#E89A7C', ns:'#E7DBC6',
+  cold90:'#A9C7DD', cold95:'#6E9BC5'
 };
 const GI_LABEL = {
   hot95:'Hot spot (95%)', hot90:'Hot spot (90%)', ns:'유의하지 않음',
@@ -894,7 +945,7 @@ L.control.layers(
 
 if(VWORLD_API_KEY === 'YOUR_VWORLD_API_KEY'){
   const warn = document.createElement('div');
-  warn.style.cssText = 'position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:1000; background:#c1502e; color:#fff; font-family:Pretendard,sans-serif; font-size:12.5px; font-weight:700; padding:8px 16px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.3);';
+  warn.style.cssText = 'position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:1000; background:#C24A3F; color:#fff; font-family:Pretendard,sans-serif; font-size:12.5px; font-weight:700; padding:8px 16px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.3);';
   warn.innerText = '⚠ VWorld API 키가 설정되지 않아 배경지도가 표시되지 않습니다. index.html의 VWORLD_API_KEY 값을 발급받은 키로 교체하세요.';
   document.getElementById('map').appendChild(warn);
 }
@@ -1013,22 +1064,50 @@ function style(feature){
   const d = UISEONG_DATA[name];
   return {
     fillColor: fillFor(d, currentAxis),
-    weight: 1.2,
-    color: '#12161d',
-    fillOpacity: 0.88
+    weight: 1.4,
+    color: '#FFFBF4',
+    fillOpacity: 0.86
   };
 }
 
 function highlight(e){
   const layer = e.target;
-  layer.setStyle({weight:3, color:'#f2ede4'});
+  layer.setStyle({weight:3.4, color:'#7A2E22'});
   layer.bringToFront();
 }
 function resetHighlight(e){
   geoLayer.resetStyle(e.target);
-  if(activeLayer) activeLayer.setStyle({weight:3, color:'#f2ede4'});
+  if(activeLayer) activeLayer.setStyle({weight:3.4, color:'#7A2E22'});
 }
 
+// ===== 상시 등급 라벨 (읍면동 중심) =====
+const labelLayer = L.layerGroup();
+const labelMarkers = {};
+function labelHTML(name){
+  const d = UISEONG_DATA[name];
+  if(currentAxis==='hotspot'){
+    const z=d.gi_z; const cls=d.gi_class;
+    const col = (cls==='hot95'||cls==='hot90')?'#7A2E22':(cls==='cold95'||cls==='cold90')?'#274b66':'#6b5a48';
+    return `<span style="color:${col}">${z>0?'+':''}${z.toFixed(1)}</span>`;
+  }
+  const g = gradeOf(d, currentAxis);
+  return `<span>${g}</span>`;
+}
+function buildLabels(){
+  geoLayer.eachLayer(function(l){
+    const name=l.feature.properties.name_short;
+    const c=l.getBounds().getCenter();
+    const m=L.marker(c,{interactive:false,keyboard:false,
+      icon:L.divIcon({className:'grade-label', html:labelHTML(name), iconSize:[28,18], iconAnchor:[14,9]})});
+    labelMarkers[name]=m; m.addTo(labelLayer);
+  });
+  labelLayer.addTo(map);
+}
+function updateLabels(){
+  for(const name in labelMarkers){
+    labelMarkers[name].setIcon(L.divIcon({className:'grade-label', html:labelHTML(name), iconSize:[28,18], iconAnchor:[14,9]}));
+  }
+}
 const geoLayer = L.geoJSON(UISEONG_GEOJSON, {
   style: style,
   onEachFeature: function(feature, layer){
@@ -1042,19 +1121,21 @@ const geoLayer = L.geoJSON(UISEONG_GEOJSON, {
         renderDetail(name);
         if(activeLayer) geoLayer.resetStyle(activeLayer);
         activeLayer = layer;
-        layer.setStyle({weight:3, color:'#f2ede4'});
+        layer.setStyle({weight:3.4, color:'#7A2E22'});
       }
     });
   }
 }).addTo(map);
 
 map.fitBounds(geoLayer.getBounds(), {padding:[24,24]});
+buildLabels();
 
 let activeName = null;
 
 function refreshAll(){
   geoLayer.setStyle(style);
-  if(activeLayer){ activeLayer.setStyle({weight:3, color:'#f2ede4'}); activeLayer.bringToFront(); }
+  updateLabels();
+  if(activeLayer){ activeLayer.setStyle({weight:3.4, color:'#7A2E22'}); activeLayer.bringToFront(); }
   renderAxisPanel();
   if(activeName) renderDetail(activeName);
 }
@@ -1079,6 +1160,20 @@ document.querySelectorAll('.st-btn').forEach(b=>{
 });
 
 renderAxisPanel();
+
+// 초기: 종합 최고위험 지역 자동 선택
+(function initSelect(){
+  const best='안계면';
+  geoLayer.eachLayer(function(l){
+    if(l.feature && l.feature.properties.name_short===best){
+      activeName=best;
+      renderDetail(best);
+      if(activeLayer) geoLayer.resetStyle(activeLayer);
+      activeLayer=l; l.setStyle({weight:3, color:'#f2ede4'}); l.bringToFront();
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
